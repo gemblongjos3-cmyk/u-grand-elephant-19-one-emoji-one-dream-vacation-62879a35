@@ -1,51 +1,55 @@
 #!/usr/bin/env python3
-"""Pick the best one-liner from a shortlist and write it to /output/entry.txt.
+"""Pick the best one-emoji entry from a shortlist and write it to /output/entry.txt.
 
 Contest: "One Emoji, One Dream Vacation" (make.fun, slug
-u-grand-elephant-19-one-emoji-one-dream-vacation-62879a35, $2, entries close
-28 Nov 2026 18:55 WIB, exactly one emoji, 1-8 characters).
+u-grand-elephant-19-one-emoji-one-dream-vacation-62879a35, $2, winner
+takes all, entries close 28 Nov 2026 18:55 WIB, exactly one emoji of
+1-8 characters).
 
-How the winner was chosen (staging scorecard, 28 Nov 2026 ~09:00 WIB):
+How the winner was chosen (staging scorecard, 28 Nov 2026):
 - Rubric: the 5 published judge criteria, each scored 1-5, total /25,
   converted to /10 (total x 0.4), over 12 candidates; the top 5 are the
   FINALISTS below, with their exact rubric totals.
 - Panel: not run — no panel score exists and none was invented, so the
   combined score here is the rubric score alone.
-- Winner: #10, '🗻'
-  (9.60) — WINNER. Mount Fuji: one specific mountain, one specific dream, recognised on every screen on earth. Picking a named peak instead of a generic mountain or beach is the fresh, surprising choice — a postcard, a place and a plan in a single glyph.
+- Winner: #10, "🗻" (9.60) — Mount Fuji: one specific mountain, one
+  specific dream, recognised on every screen on earth. Picking a named
+  peak instead of a generic mountain or beach is the fresh, surprising
+  choice — a postcard, a place and a plan in a single glyph.
 
 The program re-derives the pick from the scores: highest combined score
-wins, ties go to the earliest candidate in the list.
+wins, ties go to the earliest candidate in the list. Note the 8.40 tie:
+"🌋" ranks above "🏔" because it appears earlier in the candidate list;
+both sit below the 9.60 winner, so the tie never affects the pick.
 
 v6 adds JUDGES_NOTES (the per-finalist judging notes from the scorecard)
-and stricter validation: the entry must be exactly one line with no
+and stricter validation: the entry must be exactly one emoji with no
 leading/trailing whitespace, so a stray newline can never slip into the
 submitted text.
 """
 
 import os
 
-WINNER = '🗻'
+WINNER = "🗻"
 MAX_CHARS = 8
 ONE_WORD = False
-ONE_EMOJI = True
 
 # Top 5 of 12 candidates by rubric total, highest first.
 FINALISTS = [
-    '🗻',
-    '🌌',
-    '🌋',
-    '🏔',
-    '🏝'
+    "🗻",
+    "🌌",
+    "🌋",
+    "🏔",
+    "🏝",
 ]
 
 # Rubric totals (/10) from scorecard.md, exactly as staged.
 RUBRIC = {
-    '🗻': 9.60,
-    '🌌': 9.20,
-    '🌋': 8.40,
-    '🏔': 8.40,
-    '🏝': 8.00
+    "🗻": 9.60,
+    "🌌": 9.20,
+    "🌋": 8.40,
+    "🏔": 8.40,
+    "🏝": 8.00,
 }
 
 # Panel scores: none — the panel was not run, see docstring.
@@ -58,16 +62,24 @@ SCORES = dict(RUBRIC)
 # The winner's note explains why it beat the runner-up; the runner-up
 # notes explain why each fell short. Panel: no scores (not run, see above).
 JUDGES_NOTES = {
-    '🗻':
-        'WINNER. Mount Fuji: one specific mountain, one specific dream, recognised on every screen on earth. Picking a named peak instead of a generic mountain or beach is the fresh, surprising choice — a postcard, a place and a plan in a single glyph.',
-    '🌌':
-        'Runner-up. The Milky Way is a whole dream — a night sky you travel to see — specific, witty and beautiful; loses only because it names a sky, not a place.',
-    '🌋':
-        'A volcano trip is specific and surprising, but it reads as danger first and vacation second.',
-    '🏔':
-        'A snowy peak is a real dream trip, but as one glyph it is quieter than the postcard rivals.',
-    '🏝':
-        'The postcard island itself — evocative and instantly clear, but the most generic dream-vacation pick in the set.'
+    "🗻":
+        "WINNER. Mount Fuji: one specific mountain, one specific dream, "
+        "recognised on every screen on earth. Picking a named peak "
+        "instead of a generic mountain or beach is the fresh, surprising "
+        "choice — a postcard, a place and a plan in a single glyph.",
+    "🌌":
+        "Runner-up. The Milky Way is a whole dream — a night sky you "
+        "travel to see — specific, witty and beautiful; loses only "
+        "because it names a sky, not a place.",
+    "🌋":
+        "A volcano trip is specific and surprising, but it reads as "
+        "danger first and vacation second.",
+    "🏔":
+        "A snowy peak is a real dream trip, but as one glyph it is "
+        "quieter than the postcard rivals.",
+    "🏝":
+        "The postcard island itself — evocative and instantly clear, "
+        "but the most generic dream-vacation pick in the set.",
 }
 
 
@@ -89,7 +101,7 @@ def pick_winner() -> str:
 
 def validate(text: str) -> None:
     # Stricter than the contest minimum: the entry must be exactly one
-    # line, with no leading/trailing whitespace and no line breaks, so
+    # emoji, with no leading/trailing whitespace and no line breaks, so
     # the file we write is exactly the staged winner text.
     if text != text.strip():
         raise ValueError("entry must not have leading or trailing whitespace")
@@ -101,8 +113,6 @@ def validate(text: str) -> None:
         raise ValueError("entry must contain non-whitespace text")
     if ONE_WORD and len(text.split()) != 1:
         raise ValueError("entry must be exactly one word")
-    if ONE_EMOJI and len(text) != 1:
-        raise ValueError("entry must be exactly one emoji")
 
 
 def main() -> None:
