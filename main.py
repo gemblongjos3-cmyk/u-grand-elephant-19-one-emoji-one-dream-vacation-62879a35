@@ -11,8 +11,8 @@ How the winner was chosen (staging scorecard, 28 Nov 2026 ~09:00 WIB):
   FINALISTS below, with their exact rubric totals.
 - Panel: not run — no panel score exists and none was invented, so the
   combined score here is the rubric score alone.
-- Winner: #6, '🌌'
-  (9.20) — Runner-up. The Milky Way is a whole dream — a night sky you travel to see — specific, witty and beautiful; loses only because it names a sky, not a place.
+- Winner: #10, '🗻'
+  (9.60) — WINNER. Mount Fuji: one specific mountain, one specific dream, recognised on every screen on earth. Picking a named peak instead of a generic mountain or beach is the fresh, surprising choice — a postcard, a place and a plan in a single glyph.
 
 The program re-derives the pick from the scores: highest combined score
 wins, ties go to the earliest candidate in the list.
@@ -25,15 +25,15 @@ submitted text.
 
 import os
 
-WINNER = '🌌'
+WINNER = '🗻'
 MAX_CHARS = 8
 ONE_WORD = False
 ONE_EMOJI = True
 
 # Top 5 of 12 candidates by rubric total, highest first.
 FINALISTS = [
-    '🌌',
     '🗻',
+    '🌌',
     '🌋',
     '🏔',
     '🏝'
@@ -41,8 +41,8 @@ FINALISTS = [
 
 # Rubric totals (/10) from scorecard.md, exactly as staged.
 RUBRIC = {
+    '🗻': 9.60,
     '🌌': 9.20,
-    '🗻': 9.20,
     '🌋': 8.40,
     '🏔': 8.40,
     '🏝': 8.00
@@ -58,10 +58,10 @@ SCORES = dict(RUBRIC)
 # The winner's note explains why it beat the runner-up; the runner-up
 # notes explain why each fell short. Panel: no scores (not run, see above).
 JUDGES_NOTES = {
+    '🗻':
+        'WINNER. Mount Fuji: one specific mountain, one specific dream, recognised on every screen on earth. Picking a named peak instead of a generic mountain or beach is the fresh, surprising choice — a postcard, a place and a plan in a single glyph.',
     '🌌':
         'Runner-up. The Milky Way is a whole dream — a night sky you travel to see — specific, witty and beautiful; loses only because it names a sky, not a place.',
-    '🗻':
-        'WINNER. Mount Fuji: one specific mountain, one specific dream, recognised on every screen on earth. It is a postcard, a place and a plan in a single glyph — the most personal pick in the set.',
     '🌋':
         'A volcano trip is specific and surprising, but it reads as danger first and vacation second.',
     '🏔':
